@@ -6,6 +6,8 @@ standard-library Python scripts. It combines the best parts of three projects:
 
 <img width="1280" height="640" alt="banner" src="https://github.com/user-attachments/assets/972b36ba-3402-4f96-82da-e152fb210d54" />
 
+
+
 | From | Area | What SKELETON takes |
 |---|---|---|
 | caveman | Talking | Reply levels, no filler, review and commit formats, memory-file compression, persistent mode with status/off, published negative results |

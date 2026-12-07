@@ -3,6 +3,7 @@
 A skill that makes AI coding agents spend fewer tokens while delivering the
 same final output. One skill, no proxy, no API key: Markdown plus small
 standard-library Python scripts. It combines the best parts of three projects:
+<img width="512" height="512" alt="logo" src="https://github.com/user-attachments/assets/634e7f30-0d89-4fec-9e6b-92e3dbba975e" />
 
 | From | Area | What SKELETON takes |
 |---|---|---|

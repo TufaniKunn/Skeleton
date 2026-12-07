@@ -48,6 +48,8 @@ pass a/24 vs b/24 · median total tokens [a] vs [b] · paired change x% (95% CI)
 | diff: 200 changed lines, security fix in the middle | 2,234 tok | 2,234 tok | the original passes unchanged: the view would not be smaller | not needed |
 | diff: 1 change in 2,000 context lines | 20,051 tok | ~268 tok | both changed lines kept | SHA-256 exact |
 
+<img width="1280" height="640" alt="before-after" src="https://github.com/user-attachments/assets/c149bdf8-50b3-4969-8db1-158c2832822d" />
+
 These prove behaviour, not savings. View sizes move by a token or two with
 the install path, because each frame names the recover command. A short task
 can still cost more with the skill than without it: the always-on prompt is

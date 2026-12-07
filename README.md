@@ -103,6 +103,8 @@ untrusted tool output, with terminal control sequences stripped.
   than the input; such views are now skipped. The property suite caught a
   4-item array declared as thinned while all items were kept; fixed.
 
+  <img width="1280" height="640" alt="how-it-works" src="https://github.com/user-attachments/assets/2191fc33-883f-40e7-9e7b-b22c904a487f" />
+
 ## Files
 
 ```

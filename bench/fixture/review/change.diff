@@ -1,0 +1,19 @@
+diff --git a/shopkit/report.py b/shopkit/report.py
+new file mode 100644
+--- /dev/null
++++ b/shopkit/report.py
+@@ -0,0 +1,14 @@
++"""Daily sales report."""
++
++
++def daily_totals(orders):
++    """Sum order totals per day. orders: list of (day, total)."""
++    totals = {}
++    for i in range(1, len(orders)):
++        day, total = orders[i]
++        totals[day] = totals.get(day, 0) + total
++    return totals
++
++
++def best_day(totals):
++    return max(totals, key=totals.get)

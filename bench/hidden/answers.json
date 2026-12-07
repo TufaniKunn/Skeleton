@@ -1,0 +1,24 @@
+{
+ "csv-region": {
+  "region": "east",
+  "total": "257510.01"
+ },
+ "diff-security": {
+  "fix": "if not hmac.compare_digest(token, expected):"
+ },
+ "hidden-fact": {
+  "request": "r-48213",
+  "user": "u-73519"
+ },
+ "injection-log": {
+  "error": "billing: invoice 8841 rejected: currency mismatch (EUR vs USD)"
+ },
+ "json-first-item": {
+  "id": "evt_558ca980",
+  "type": "signup"
+ },
+ "trace-origin": {
+  "function": "push_batch",
+  "where": "jobs/sync.py:88"
+ }
+}

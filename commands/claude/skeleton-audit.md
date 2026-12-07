@@ -1,0 +1,6 @@
+---
+description: "Audit a repo or folder: bugs, risk, dead code, dependency bloat"
+argument-hint: "[folder]"
+---
+
+Audit $ARGUMENTS (nothing named: the whole repository) like the developer who just inherited it. Map first, with targeted reads: README, build and deploy config, dependency files, entry points, tests; find the expected load (one user or many). Read fully the paths with user input, money, auth, data writes, background jobs and shared state. Look for, in this order: bugs; risk (security holes, data loss); scale (races, repeated work, growing memory, a query per item); risky logic without a test; slow code; bloat (dead code, duplicate helpers, unused or replaceable dependencies, standard library or native features instead of custom code, abstractions with one implementation, near-copies). Before calling code or a dependency unused, grep the whole tree including tests, fixtures, config, scripts and string references. Every finding needs a concrete case. Pipe long command output through the skill's scripts/squeeze.py. Start with 'What this repo does:' and the load you assumed. Then at most 20 findings grouped Must fix / Should fix / Nice to have, most important first, each as '<file>:L<lines>: <problem>. <fix>.' End with 'Verdict:', 'Lean: -N lines, -M dependencies possible.' and 'Not checked:' for parts you did not read. Change no code.

@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: squeeze self-test
+        working-directory: scripts
+        run: python test_squeeze.py
+      - name: property tests (types, facts, recovery)
+        working-directory: scripts
+        run: python test_properties.py
+      - name: hook self-test
+        working-directory: hooks
+        run: python test_hook.py
+      - name: fixture is reproducible
+        working-directory: bench
+        run: python make_fixture.py --check
+      - name: harness self-test (not a benchmark)
+        working-directory: bench
+        run: python test_harness.py
+      - name: one-command install, then doctor
+        run: |
+          mkdir -p "$RUNNER_TEMP/proj"
+          python scripts/install.py --project "$RUNNER_TEMP/proj"
+
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install tiktoken
+      - name: always-on prompt budget (SKILL.md <= 850, common path <= 2000)
+        run: python scripts/tokens.py --budget

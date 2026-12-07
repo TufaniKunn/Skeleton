@@ -1,0 +1,67 @@
+SKELETON
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+SKELETON combines and adapts material from three projects. Their notices are
+reproduced here as their licenses require.
+
+------------------------------------------------------------------------
+caveman
+Copyright 2026 Julius Brussee
+https://github.com/JuliusBrussee/caveman
+Licensed under the Apache License, Version 2.0. Parts released before
+caveman 3.0.0 were also available under the MIT License; that notice is
+kept in licenses/MIT-caveman.txt.
+
+Used in SKELETON:
+- scripts/caveman_vendor/validate.py: copied unmodified from
+  skills/caveman-compress/scripts/validate.py.
+- references/levels.md, talking.md, compress.md, verify.md, reading.md,
+  working.md: text adapted (shortened and merged) from the caveman,
+  ultracave, caveman-review, caveman-commit, caveman-compress,
+  verify-and-stop, investigate-first, caveman-explore, lean-build and
+  surgical-patch skills.
+
+------------------------------------------------------------------------
+headroom
+Copyright 2025 Headroom Contributors
+https://github.com/headroomlabs-ai/headroom
+Licensed under the Apache License, Version 2.0.
+
+Used in SKELETON:
+- scripts/headroom_vendor/dense_line_elider.py and recursive_json.py:
+  copied unmodified from headroom/transforms/.
+- scripts/squeeze.py: new code following headroom's approach (keep errors,
+  stack traces, summaries, first and last items; keep originals recoverable).
+- references/reading.md: cache-friendly prompt guidance based on headroom's
+  cache alignment design.
+
+- hooks/skeleton_hook.py: the automatic output shrinking follows headroom's
+  idea of compressing tool output before the model reads it; new code.
+- scripts/squeeze.py, scripts/recover.py (2.0): hash-keyed recovery markers,
+  per-type content routing, recursive JSON thinning and the hook's
+  "protect recent" rule follow headroom's CCR and protect_recent designs;
+  new code.
+
+------------------------------------------------------------------------
+ponytail
+Copyright (c) 2026 DietrichGebert
+https://github.com/DietrichGebert/ponytail
+Licensed under the MIT License; full text in licenses/MIT-ponytail.txt.
+
+Used in SKELETON:
+- references/working.md: rules adapted from skills/ponytail/SKILL.md.
+- commands/*/skeleton-review, skeleton-audit, skeleton-debt: adapted from
+  commands/ponytail-review.toml, ponytail-audit.toml, ponytail-debt.toml.
+- hooks/skeleton_hook.py: level persistence and the '/skeleton <level>'
+  switch follow the design of ponytail's activate and mode-tracker hooks;
+  new code in Python.
+- bench/ (2.0): the paired, hidden-check benchmark with several arms follows
+  ponytail's measurement method; new code and tasks.
+
+caveman (2.0 additions): '/skeleton status' and 'stop', and publishing
+negative results next to the numbers, follow caveman's persistence hook and
+its published evaluations; new code and text.
+
+------------------------------------------------------------------------
+Files marked "Adapted from" were changed from the originals. Files marked
+"Copied unmodified" are the original files with a header comment added.
